@@ -18,7 +18,9 @@
 angular.HHX.context(function () {
 	var context = this;
 	var scope = this.scope();
-
+	...
+	scope.photos = [];/** [{ "id":..., "url":... }, ...] **/
+	scope.photo_file = null;
 	...
 	scope.uploadPhoto = function () {
 		setTimeout(function () {
@@ -36,6 +38,8 @@ angular.HHX.context(function () {
 ~~~
 
 在这里的代码中，`@.file.uploadForm`为接受上传文件的PHP实现的程序地址,`file`为要上传的文件控件名，可以根据程序的实现来改变。
+
+另外我们预先定义好`scope.photos`和`scope.photo_file`，以便保存已上传的图片。
 
 ##获取上传结果并显示
 当上传成功后`success()`函数就会被调用，并把结果当作`response`传入，这时候就可以更新视图了：
@@ -56,4 +60,30 @@ scope.update();
 		<span></span>
 	</a>
 </div>
+~~~
+
+##删除图片
+当用户点删除图片时，只需要把对应的图片ID从`scope.photos`删除即可：
+~~~javascript
+	scope.deletePhoto = function (photoId) {
+		var newPhotos = [];
+		for (var i = 0; i < scope.photos.length; i ++) {
+			if (scope.photos[i].id == photoId) {
+				continue;
+			}
+			newPhotos.push(scope.photos[i]);
+		}
+		scope.photos = newPhotos;
+		scope.update();
+	};
+~~~
+
+##准备把ID传到后台
+通常上传完图片后，需要把上传的图片ID连接后传到后台，可以使用下面代码：
+~~~
+	scope.submit = function () {
+		var photoIds = scope.photos.asArray().collect(function (k, v) {
+			return v.id;
+		}).join(",");
+		...
 ~~~
