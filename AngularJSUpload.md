@@ -80,7 +80,7 @@ scope.update();
 
 ##准备把ID传到后台
 通常上传完图片后，需要把上传的图片ID连接后传到后台，可以使用下面代码：
-~~~
+~~~javascript
 	scope.submit = function () {
 		var photoIds = scope.photos.asArray().collect(function (k, v) {
 			return v.id;
