@@ -49,5 +49,11 @@ scope.update();
 
 对应的视图：
 ~~~html
+<div class="pics" ng-repeat="photo in photos">
+	<img ng-src="{{photo.url}}/200/112"/>
 
+	<a class="close" style="z-index:10" ng-click="deletePhoto(photo.id)">
+		<span></span>
+	</a>
+</div>
 ~~~
